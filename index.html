@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<link rel="preload" as="image" href="img/hero-poster.webp?v=11" imagesrcset="img/hero-poster-m.webp?v=11 800w, img/hero-poster.webp?v=11 1400w" imagesizes="100vw" fetchpriority="high">
-<link rel="icon" href="img/favicon.png?v=11">
+<link rel="preload" as="image" href="img/hero-poster.webp?v=12" imagesrcset="img/hero-poster-m.webp?v=12 800w, img/hero-poster.webp?v=12 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="icon" href="img/favicon.png?v=12">
 <meta property="og:title" content="Medina · Restaurant marocain à Gaillac">
 <meta property="og:description" content="Couscous maison, tajines, grillades et brunch marocain, place du Griffoul à Gaillac.">
-<meta property="og:image" content="img/hero-poster.jpg?v=11">
+<meta property="og:image" content="img/hero-poster.jpg?v=12">
 <title>Medina Gaillac</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Medina, restaurant marocain à Gaillac, place du Griffoul. Couscous maison, tajines, grillades, pastilla et brunch marocain du vendredi au dimanche.">
@@ -164,7 +164,7 @@ section{position:relative}
 
 /* La carte */
 .carte{background:var(--noir)}
-.carte::before{content:"";position:absolute;inset:0;background:url('img/skyline.webp?v=11') no-repeat center bottom/min(1100px,140%) auto;opacity:.16;pointer-events:none}
+.carte::before{content:"";position:absolute;inset:0;background:url('img/skyline.webp?v=12') no-repeat center bottom/min(1100px,140%) auto;opacity:.16;pointer-events:none}
 .onglets{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);margin-bottom:2.4rem}
 .onglets .wrap{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
 .onglets .wrap::-webkit-scrollbar{display:none}
@@ -503,12 +503,12 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
 <main>
 <section class="hero" id="accueil" aria-label="Bienvenue chez Medina">
   <div class="hero-sticky">
-    <img class="poster" src="img/hero-poster.webp?v=11" srcset="img/hero-poster-m.webp?v=11 800w, img/hero-poster.webp?v=11 1400w" sizes="100vw" fetchpriority="high" width="1400" height="792" alt="Tajine, couscous royal et thé à la menthe sur une table en zellige vert, dans un riad éclairé par des lanternes.">
+    <img class="poster" src="img/hero-poster.webp?v=12" srcset="img/hero-poster-m.webp?v=12 800w, img/hero-poster.webp?v=12 1400w" sizes="100vw" fetchpriority="high" width="1400" height="792" alt="Tajine, couscous royal et thé à la menthe sur une table en zellige vert, dans un riad éclairé par des lanternes.">
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="voile"></div>
     <div class="dim" id="heroDim"></div>
     <div class="hero-txt" id="heroTxt">
-      <img class="hero-logo" src="img/logo-m.webp?v=11" alt="" width="150" height="150">
+      <img class="hero-logo" src="img/logo-m.webp?v=12" alt="" width="150" height="150">
       <h1 class="cuivre">MEDINA</h1>
       <p class="sous">Restaurant marocain · Gaillac</p>
       <p class="accroche">L'authenticité du Maroc, la générosité dans l'assiette.</p>
@@ -557,7 +557,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
         <div><b class="cuivre" data-compte="4.7" data-suffixe="★">4,7★</b><span>sur Google</span></div>
       </div>
     </div>
-    <div class="gravure reveal"><img src="img/tajine-gravure.webp?v=11" alt="Gravure d'un tajine fumant, pain marocain et olives" loading="lazy" width="1000" height="797"></div>
+    <div class="gravure reveal"><img src="img/tajine-gravure.webp?v=12" alt="Gravure d'un tajine fumant, pain marocain et olives" loading="lazy" width="1000" height="797"></div>
   </div>
 </section>
 
@@ -599,7 +599,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
         <p>Msemen feuilleté, baghrir aux mille trous, harcha dorée, miel, amlou et jus d'orange pressé. Un moment gourmand aux saveurs du Maroc, à partager sans se presser.</p>
         <div><a class="btn plein" href="#infos" data-tel-link><svg><use href="#i-tel"/></svg>Réserver ma table</a></div>
       </div>
-      <div class="brunch-photo reveal"><img src="img/brunch.webp?v=11" alt="Table de brunch marocain : msemen, baghrir, œufs au plat, olives et jus d'orange" loading="lazy" width="730" height="738"></div>
+      <div class="brunch-photo reveal"><img src="img/brunch.webp?v=12" alt="Table de brunch marocain : msemen, baghrir, œufs au plat, olives et jus d'orange" loading="lazy" width="730" height="738"></div>
     </div>
     <div class="brunchs" id="brunchs"></div>
   </div>
@@ -614,15 +614,15 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
     </div>
   </div>
   <div class="lieu-scene" id="lieuScene">
-    <figure class="ph p1"><img src="img/lieu-salle-arche.webp?v=11" alt="La salle du Medina, arche en briques et lanternes" loading="lazy" width="900" height="1200"><figcaption>La salle</figcaption></figure>
-    <figure class="ph p2"><img src="img/lieu-the-patisseries.webp?v=11" alt="Thé à la menthe et pâtisseries marocaines sur un plateau en cuivre" loading="lazy" width="900" height="1200"><figcaption>Thé &amp; pâtisseries</figcaption></figure>
-    <figure class="ph p3"><img src="img/lieu-facade-nuit.webp?v=11" alt="La façade du Medina le soir, place du Griffoul" loading="lazy" width="900" height="1200"><figcaption>La façade</figcaption></figure>
-    <figure class="ph p4"><img src="img/lieu-tajine.webp?v=11" alt="Tajine de poulet aux olives servi au Medina" loading="lazy" width="900" height="1200"><figcaption>Le tajine</figcaption></figure>
-    <figure class="ph p5"><img src="img/lieu-salle-zellige.webp?v=11" alt="Coin salon avec panneaux en zellige et tapis" loading="lazy" width="900" height="1200"><figcaption>Le salon</figcaption></figure>
-    <figure class="ph p6"><img src="img/lieu-entrees.webp?v=11" alt="Harira, zaalouk et salade marocaine sur la table" loading="lazy" width="900" height="1200"><figcaption>Les entrées</figcaption></figure>
-    <figure class="ph p7"><img src="img/lieu-the.webp?v=11" alt="Théière en argent et verre de thé à la menthe" loading="lazy" width="904" height="1200"><figcaption>Le thé</figcaption></figure>
-    <figure class="ph p8"><img src="img/lieu-comptoir.webp?v=11" alt="Le comptoir et la cuisine ouverte" loading="lazy" width="1200" height="694"><figcaption>Le comptoir</figcaption></figure>
-    <figure class="ph p9"><img src="img/lieu-facade.webp?v=11" alt="L'entrée du restaurant Medina" loading="lazy" width="541" height="1200"><figcaption>L'entrée</figcaption></figure>
+    <figure class="ph p1"><img src="img/lieu-salle-arche.webp?v=12" alt="La salle du Medina, arche en briques et lanternes" loading="lazy" width="900" height="1200"><figcaption>La salle</figcaption></figure>
+    <figure class="ph p2"><img src="img/lieu-the-patisseries.webp?v=12" alt="Thé à la menthe et pâtisseries marocaines sur un plateau en cuivre" loading="lazy" width="900" height="1200"><figcaption>Thé &amp; pâtisseries</figcaption></figure>
+    <figure class="ph p3"><img src="img/lieu-facade-nuit.webp?v=12" alt="La façade du Medina le soir, place du Griffoul" loading="lazy" width="900" height="1200"><figcaption>La façade</figcaption></figure>
+    <figure class="ph p4"><img src="img/lieu-tajine.webp?v=12" alt="Tajine de poulet aux olives servi au Medina" loading="lazy" width="900" height="1200"><figcaption>Le tajine</figcaption></figure>
+    <figure class="ph p5"><img src="img/lieu-salle-zellige.webp?v=12" alt="Coin salon avec panneaux en zellige et tapis" loading="lazy" width="900" height="1200"><figcaption>Le salon</figcaption></figure>
+    <figure class="ph p6"><img src="img/lieu-entrees.webp?v=12" alt="Harira, zaalouk et salade marocaine sur la table" loading="lazy" width="900" height="1200"><figcaption>Les entrées</figcaption></figure>
+    <figure class="ph p7"><img src="img/lieu-the.webp?v=12" alt="Théière en argent et verre de thé à la menthe" loading="lazy" width="904" height="1200"><figcaption>Le thé</figcaption></figure>
+    <figure class="ph p8"><img src="img/lieu-comptoir.webp?v=12" alt="Le comptoir et la cuisine ouverte" loading="lazy" width="1200" height="694"><figcaption>Le comptoir</figcaption></figure>
+    <figure class="ph p9"><img src="img/lieu-facade.webp?v=12" alt="L'entrée du restaurant Medina" loading="lazy" width="541" height="1200"><figcaption>L'entrée</figcaption></figure>
   </div>
 </section>
 
@@ -720,7 +720,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
         </div>
       </div>
       <a class="plan reveal" data-maps href="" target="_blank" rel="noopener" aria-label="Ouvrir l'itinéraire dans Google Maps">
-        <img src="img/skyline.webp?v=11" alt="" loading="lazy" width="1000" height="429">
+        <img src="img/skyline.webp?v=12" alt="" loading="lazy" width="1000" height="429">
         <div class="pin"><span class="losange" aria-hidden="true"><i></i><i></i><i></i><i></i><b>M</b></span><span>Place du Griffoul</span></div>
         <div class="bas"><p>Au centre historique de Gaillac, à deux pas de l'abbaye Saint-Michel.</p><span class="btn ligne">Ouvrir dans Google Maps</span></div>
       </a>
@@ -731,7 +731,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
 
 <footer>
   <div class="wrap">
-    <img src="img/logo-m.webp?v=11" alt="Medina" width="72" height="72" loading="lazy">
+    <img src="img/logo-m.webp?v=12" alt="Medina" width="72" height="72" loading="lazy">
     <p class="sig">L'authenticité du Maroc, la générosité dans l'assiette.</p>
     <p class="reseaux"><a href="https://www.instagram.com/medina_gaillac" target="_blank" rel="noopener"><svg class="r-ig"><use href="#i-insta"/></svg>Instagram</a><a href="https://snapchat.com/t/1KOJXTUj" target="_blank" rel="noopener"><svg class="r-sc"><use href="#i-snap"/></svg>Snapchat</a><a href="https://www.facebook.com/profile.php?id=61594440698106" target="_blank" rel="noopener"><svg class="r-fb"><use href="#i-fb"/></svg>Facebook</a><a href="https://www.tiktok.com/@medina_gaillac" target="_blank" rel="noopener"><svg class="r-tt"><use href="#i-tt"/></svg>TikTok</a></p>
     <small>Medina · Restaurant marocain · Place du Griffoul, 81600 Gaillac</small>
@@ -849,7 +849,7 @@ const BRUNCHS = [
   ['brunch-medina','Brunch Médina','16,90','L’authentique et généreux',['2 œufs au plat au khli (viande séchée)','Msemen & harcha','Harira & petite salade marocaine','Beurre, miel & Vache qui rit','Jus d’orange pressé + boisson chaude']]
 ];
 
-const IMG = window.IMG || (p => p + '?v=11');
+const IMG = window.IMG || (p => p + '?v=12');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prix = p => /\d/.test(p) && !/€/.test(p) ? p.split(' · ').map(x => x + ' €').join(' · ') : p;
 
@@ -888,7 +888,7 @@ function panneau(c){
       <h3 style="margin-top:.6rem">Suggestion du moment</h3>
       <p class="note">Selon l’inspiration du chef et les produits de saison. Prix indiqué sur l’ardoise.</p>
     </div>
-    <div class="deco"><img src="${IMG('img/couscous-gravure.webp?v=11')}" alt="" loading="lazy" width="1000" height="631"></div>`;
+    <div class="deco"><img src="${IMG('img/couscous-gravure.webp?v=12')}" alt="" loading="lazy" width="1000" height="631"></div>`;
   return c.blocs.map(b => `<div class="bloc"><h3>${esc(b.t)}</h3>${b.note?`<p class="note">${esc(b.note)}</p>`:''}${b.items.map(i => ligne(i, b.t)).join('')}</div>`).join('')
     + (c.deco ? `<div class="deco"><img src="${IMG('img/'+c.deco+'.webp')}" alt="" loading="lazy" width="1000" height="${c.deco==='couscous-gravure'?631:429}"></div>` : '');
 }
@@ -1305,7 +1305,7 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
         gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 45%', scrub: .6 } });
         gsap.fromTo(f.querySelector('img'), { scale: 1.32, yPercent: -6 }, { scale: 1.15, yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
-      gsap.matchMedia().add('(min-width:761px)', () => { figs.forEach((f, i) => { if (i % 3 === 1) gsap.fromTo(f, { y: 90 }, { y: -90, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true } }); }); });
+      gsap.matchMedia().add('(min-width:761px)', () => { figs.forEach((f, i) => { if (i % 3 === 1) gsap.fromTo(f, { y: 70 }, { y: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true } }); }); });
     } else if (LM === 'l2'){
       scene.insertAdjacentHTML('beforeend', '<div class="lieu-titre" aria-hidden="true"><p>MEDINA<span>34 place du Griffoul, Gaillac</span></p></div>');
       const ring = figs.slice(1), n = ring.length;
