@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<link rel="preload" as="image" href="img/hero-poster.webp?v=4" imagesrcset="img/hero-poster-m.webp?v=4 800w, img/hero-poster.webp?v=4 1400w" imagesizes="100vw" fetchpriority="high">
-<link rel="icon" href="img/favicon.png?v=4">
+<link rel="preload" as="image" href="img/hero-poster.webp?v=5" imagesrcset="img/hero-poster-m.webp?v=5 800w, img/hero-poster.webp?v=5 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="icon" href="img/favicon.png?v=5">
 <meta property="og:title" content="Medina · Restaurant marocain à Gaillac">
 <meta property="og:description" content="Couscous maison, tajines, grillades et brunch marocain, place du Griffoul à Gaillac.">
-<meta property="og:image" content="img/hero-poster.jpg?v=4">
+<meta property="og:image" content="img/hero-poster.jpg?v=5">
 <title>Medina Gaillac</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Medina, restaurant marocain à Gaillac, place du Griffoul. Couscous maison, tajines, grillades, pastilla et brunch marocain du vendredi au dimanche.">
@@ -164,7 +164,7 @@ section{position:relative}
 
 /* La carte */
 .carte{background:var(--noir)}
-.carte::before{content:"";position:absolute;inset:0;background:url('img/skyline.webp?v=4') no-repeat center bottom/min(1100px,140%) auto;opacity:.16;pointer-events:none}
+.carte::before{content:"";position:absolute;inset:0;background:url('img/skyline.webp?v=5') no-repeat center bottom/min(1100px,140%) auto;opacity:.16;pointer-events:none}
 .onglets{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);margin-bottom:2.4rem}
 .onglets .wrap{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
 .onglets .wrap::-webkit-scrollbar{display:none}
@@ -365,14 +365,29 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
 .ligne-carte{will-change:transform,opacity}
 
 
+
+/* Barre des rubriques de la carte : toujours collée en haut, elle remonte quand l'en-tête se cache */
+.onglets{transition:top .4s cubic-bezier(.2,.7,.2,1)}
+html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
+/* ===== Passeport ===== */
+.tampon{width:clamp(116px,31vw,134px);height:clamp(116px,31vw,134px);padding:.5rem}
+.tampon b{font-size:.78rem;letter-spacing:.03em;white-space:nowrap}
+.tampon .encre{position:absolute;inset:-2px;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.tampons{position:relative}
+.tampons .route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.tampon{z-index:1}
+.mode-p3 .tampon{background:#0e1512}
+.route .chemin{fill:none;stroke:rgba(210,154,108,.3);stroke-width:1.5;stroke-dasharray:3 8;stroke-linecap:round}
+.route .fait{fill:none;stroke:var(--cuivre-clair,#e7b588);stroke-width:2;stroke-linecap:round}
+.route .voyageur{fill:#f6d3ad;filter:drop-shadow(0 0 6px rgba(246,211,173,.9));opacity:0}
 /* ===== Le lieu (vraies photos) ===== */
 .lieu{background:linear-gradient(180deg,var(--noir),#0e1511 60%,var(--noir))}
 .lieu-scene{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lieu .ph{margin:0;position:relative;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in;background:var(--nuit)}
 .lieu .ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
 .lieu .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem .9rem;font:500 .66rem/1 var(--f-texte);letter-spacing:.26em;text-transform:uppercase;color:var(--creme);background:linear-gradient(transparent,rgba(11,11,11,.85))}
-.lieu .p8{aspect-ratio:auto;grid-column:span 2}
-@media (max-width:760px){.lieu-scene{grid-template-columns:1fr 1fr;gap:.6rem}.lieu .p8{grid-column:span 2;aspect-ratio:16/10}}
+
+@media (max-width:760px){.lieu-scene{grid-template-columns:1fr 1fr;gap:.6rem}.lieu .p8{grid-column:span 2;aspect-ratio:16/10;order:1}.lieu .p7,.lieu .p9{order:2}}
 /* L1 : arches */
 .mode-l1 .ph{border-radius:999px 999px 4px 4px / 34% 34% 4px 4px;border:1px solid rgba(210,154,108,.35)}
 .mode-l1 .p8{border-radius:4px}
@@ -459,12 +474,12 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
 <main>
 <section class="hero" id="accueil" aria-label="Bienvenue chez Medina">
   <div class="hero-sticky">
-    <img class="poster" src="img/hero-poster.webp?v=4" srcset="img/hero-poster-m.webp?v=4 800w, img/hero-poster.webp?v=4 1400w" sizes="100vw" fetchpriority="high" width="1400" height="792" alt="Tajine, couscous royal et thé à la menthe sur une table en zellige vert, dans un riad éclairé par des lanternes.">
+    <img class="poster" src="img/hero-poster.webp?v=5" srcset="img/hero-poster-m.webp?v=5 800w, img/hero-poster.webp?v=5 1400w" sizes="100vw" fetchpriority="high" width="1400" height="792" alt="Tajine, couscous royal et thé à la menthe sur une table en zellige vert, dans un riad éclairé par des lanternes.">
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="voile"></div>
     <div class="dim" id="heroDim"></div>
     <div class="hero-txt" id="heroTxt">
-      <img class="hero-logo" src="img/logo-m.webp?v=4" alt="" width="150" height="150">
+      <img class="hero-logo" src="img/logo-m.webp?v=5" alt="" width="150" height="150">
       <h1 class="cuivre">MEDINA</h1>
       <p class="sous">Restaurant marocain · Gaillac</p>
       <p class="accroche">L'authenticité du Maroc, la générosité dans l'assiette.</p>
@@ -513,7 +528,7 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
         <div><b class="cuivre" data-compte="4.7" data-suffixe="★">4,7★</b><span>sur Google</span></div>
       </div>
     </div>
-    <div class="gravure reveal"><img src="img/tajine-gravure.webp?v=4" alt="Gravure d'un tajine fumant, pain marocain et olives" loading="lazy" width="1000" height="797"></div>
+    <div class="gravure reveal"><img src="img/tajine-gravure.webp?v=5" alt="Gravure d'un tajine fumant, pain marocain et olives" loading="lazy" width="1000" height="797"></div>
   </div>
 </section>
 
@@ -555,7 +570,7 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
         <p>Msemen feuilleté, baghrir aux mille trous, harcha dorée, miel, amlou et jus d'orange pressé. Un moment gourmand aux saveurs du Maroc, à partager sans se presser.</p>
         <div><a class="btn plein" href="#infos" data-tel-link><svg><use href="#i-tel"/></svg>Réserver ma table</a></div>
       </div>
-      <div class="brunch-photo reveal"><img src="img/brunch.webp?v=4" alt="Table de brunch marocain : msemen, baghrir, œufs au plat, olives et jus d'orange" loading="lazy" width="730" height="738"></div>
+      <div class="brunch-photo reveal"><img src="img/brunch.webp?v=5" alt="Table de brunch marocain : msemen, baghrir, œufs au plat, olives et jus d'orange" loading="lazy" width="730" height="738"></div>
     </div>
     <div class="brunchs" id="brunchs"></div>
   </div>
@@ -570,15 +585,15 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
     </div>
   </div>
   <div class="lieu-scene" id="lieuScene">
-    <figure class="ph p1"><img src="img/lieu-salle-arche.webp?v=4" alt="La salle du Medina, arche en briques et lanternes" loading="lazy" width="900" height="1200"><figcaption>La salle</figcaption></figure>
-    <figure class="ph p2"><img src="img/lieu-the-patisseries.webp?v=4" alt="Thé à la menthe et pâtisseries marocaines sur un plateau en cuivre" loading="lazy" width="900" height="1200"><figcaption>Thé &amp; pâtisseries</figcaption></figure>
-    <figure class="ph p3"><img src="img/lieu-facade-nuit.webp?v=4" alt="La façade du Medina le soir, place du Griffoul" loading="lazy" width="900" height="1200"><figcaption>La façade</figcaption></figure>
-    <figure class="ph p4"><img src="img/lieu-tajine.webp?v=4" alt="Tajine de poulet aux olives servi au Medina" loading="lazy" width="900" height="1200"><figcaption>Le tajine</figcaption></figure>
-    <figure class="ph p5"><img src="img/lieu-salle-zellige.webp?v=4" alt="Coin salon avec panneaux en zellige et tapis" loading="lazy" width="900" height="1200"><figcaption>Le salon</figcaption></figure>
-    <figure class="ph p6"><img src="img/lieu-entrees.webp?v=4" alt="Harira, zaalouk et salade marocaine sur la table" loading="lazy" width="900" height="1200"><figcaption>Les entrées</figcaption></figure>
-    <figure class="ph p7"><img src="img/lieu-the.webp?v=4" alt="Théière en argent et verre de thé à la menthe" loading="lazy" width="904" height="1200"><figcaption>Le thé</figcaption></figure>
-    <figure class="ph p8"><img src="img/lieu-comptoir.webp?v=4" alt="Le comptoir et la cuisine ouverte" loading="lazy" width="1200" height="694"><figcaption>Le comptoir</figcaption></figure>
-    <figure class="ph p9"><img src="img/lieu-facade.webp?v=4" alt="L'entrée du restaurant Medina" loading="lazy" width="541" height="1200"><figcaption>L'entrée</figcaption></figure>
+    <figure class="ph p1"><img src="img/lieu-salle-arche.webp?v=5" alt="La salle du Medina, arche en briques et lanternes" loading="lazy" width="900" height="1200"><figcaption>La salle</figcaption></figure>
+    <figure class="ph p2"><img src="img/lieu-the-patisseries.webp?v=5" alt="Thé à la menthe et pâtisseries marocaines sur un plateau en cuivre" loading="lazy" width="900" height="1200"><figcaption>Thé &amp; pâtisseries</figcaption></figure>
+    <figure class="ph p3"><img src="img/lieu-facade-nuit.webp?v=5" alt="La façade du Medina le soir, place du Griffoul" loading="lazy" width="900" height="1200"><figcaption>La façade</figcaption></figure>
+    <figure class="ph p4"><img src="img/lieu-tajine.webp?v=5" alt="Tajine de poulet aux olives servi au Medina" loading="lazy" width="900" height="1200"><figcaption>Le tajine</figcaption></figure>
+    <figure class="ph p5"><img src="img/lieu-salle-zellige.webp?v=5" alt="Coin salon avec panneaux en zellige et tapis" loading="lazy" width="900" height="1200"><figcaption>Le salon</figcaption></figure>
+    <figure class="ph p6"><img src="img/lieu-entrees.webp?v=5" alt="Harira, zaalouk et salade marocaine sur la table" loading="lazy" width="900" height="1200"><figcaption>Les entrées</figcaption></figure>
+    <figure class="ph p7"><img src="img/lieu-the.webp?v=5" alt="Théière en argent et verre de thé à la menthe" loading="lazy" width="904" height="1200"><figcaption>Le thé</figcaption></figure>
+    <figure class="ph p8"><img src="img/lieu-comptoir.webp?v=5" alt="Le comptoir et la cuisine ouverte" loading="lazy" width="1200" height="694"><figcaption>Le comptoir</figcaption></figure>
+    <figure class="ph p9"><img src="img/lieu-facade.webp?v=5" alt="L'entrée du restaurant Medina" loading="lazy" width="541" height="1200"><figcaption>L'entrée</figcaption></figure>
   </div>
 </section>
 
@@ -636,7 +651,7 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
         </div>
       </div>
       <a class="plan reveal" data-maps href="" target="_blank" rel="noopener" aria-label="Ouvrir l'itinéraire dans Google Maps">
-        <img src="img/skyline.webp?v=4" alt="" loading="lazy" width="1000" height="429">
+        <img src="img/skyline.webp?v=5" alt="" loading="lazy" width="1000" height="429">
         <div class="pin"><span class="losange" aria-hidden="true"><i></i><i></i><i></i><i></i><b>M</b></span><span>Place du Griffoul</span></div>
         <div class="bas"><p>Au centre historique de Gaillac, à deux pas de l'abbaye Saint-Michel.</p><span class="btn ligne">Ouvrir dans Google Maps</span></div>
       </a>
@@ -647,7 +662,7 @@ html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
 
 <footer>
   <div class="wrap">
-    <img src="img/logo-m.webp?v=4" alt="Medina" width="72" height="72" loading="lazy">
+    <img src="img/logo-m.webp?v=5" alt="Medina" width="72" height="72" loading="lazy">
     <p class="sig">L'authenticité du Maroc, la générosité dans l'assiette.</p>
     <small>Medina · Restaurant marocain · Place du Griffoul, 81600 Gaillac</small>
     <small>Photos de plats du site générées pour l'illustration, photos du lieu issues de la fiche Google. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</small>
@@ -764,7 +779,7 @@ const BRUNCHS = [
   ['brunch-medina','Brunch Médina','16,90','L’authentique et généreux',['2 œufs au plat au khli (viande séchée)','Msemen & harcha','Harira & petite salade marocaine','Beurre, miel & Vache qui rit','Jus d’orange pressé + boisson chaude']]
 ];
 
-const IMG = window.IMG || (p => p + '?v=4');
+const IMG = window.IMG || (p => p + '?v=5');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prix = p => /\d/.test(p) && !/€/.test(p) ? p.split(' · ').map(x => x + ' €').join(' · ') : p;
 
@@ -787,7 +802,7 @@ function panneau(c){
       <h3 style="margin-top:.6rem">Suggestion du moment</h3>
       <p class="note">Selon l’inspiration du chef et les produits de saison. Prix indiqué sur l’ardoise.</p>
     </div>
-    <div class="deco"><img src="${IMG('img/couscous-gravure.webp?v=4')}" alt="" loading="lazy" width="1000" height="631"></div>`;
+    <div class="deco"><img src="${IMG('img/couscous-gravure.webp?v=5')}" alt="" loading="lazy" width="1000" height="631"></div>`;
   return c.blocs.map(b => `<div class="bloc"><h3>${esc(b.t)}</h3>${b.note?`<p class="note">${esc(b.note)}</p>`:''}${b.items.map(ligne).join('')}</div>`).join('')
     + (c.deco ? `<div class="deco"><img src="${IMG('img/'+c.deco+'.webp')}" alt="" loading="lazy" width="1000" height="${c.deco==='couscous-gravure'?631:429}"></div>` : '');
 }
@@ -1064,15 +1079,60 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   gsap.from('.br', { opacity: 0, y: 90, rotate: (i) => [-3, 0, 3][i % 3], stagger: .14, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.brunchs', start: 'top 85%' } });
   gsap.from('.br li', { opacity: 0, x: -12, stagger: .03, duration: .5, ease: 'power2.out', scrollTrigger: { trigger: '.brunchs', start: 'top 75%' } });
 
-  /* ===== Passeport : coups de tampon ===== */
-  const carnet = document.querySelector('.passeport .carnet');
+  /* ===== Passeport : 3 variantes (p1 coup de tampon, p2 pages au scroll épinglées, p3 voyage) ===== */
+  const PM = ({ '#p1': 'p1', '#p2': 'p2', '#p3': 'p3' }[location.hash]) || window.PASS_MODE || 'p3';
+  const carnet = document.querySelector('.passeport .carnet'), zone = document.querySelector('.tampons');
+  const tamps = gsap.utils.toArray('.tampon');
+  const rot = t => parseFloat(getComputedStyle(t).getPropertyValue('--r')) || 0;
+  const ancre = t => { const r = document.createElement('span'); r.className = 'encre'; t.append(r); return r; };
+  const frappe = (t, tl, at) => {          // un coup de tampon + anneau d'encre
+    const r = rot(t), ring = t.querySelector('.encre') || ancre(t);
+    tl.fromTo(t, { scale: 2.6, opacity: 0, rotate: r - 25 }, { scale: 1, opacity: 1, rotate: r, duration: .32, ease: 'power4.in' }, at)
+      .fromTo(ring, { scale: 1, opacity: 0 }, { scale: 1.45, opacity: .7, duration: .01 }, at + .32)
+      .to(ring, { scale: 1.9, opacity: 0, duration: .5, ease: 'power2.out' }, at + .33)
+      .to(carnet, { x: 3, y: 2, duration: .05, yoyo: true, repeat: 3, ease: 'none' }, at + .3);
+  };
   gsap.from(carnet, { opacity: 0, rotateX: 35, y: 60, transformPerspective: 1000, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: carnet, start: 'top 85%' } });
-  const tamp = gsap.timeline({ scrollTrigger: { trigger: '.tampons', start: 'top 85%' } });
-  gsap.utils.toArray('.tampon').forEach((t, i) => {
-    const r = getComputedStyle(t).getPropertyValue('--r') || '0deg';
-    tamp.fromTo(t, { scale: 2.6, opacity: 0, rotate: parseFloat(r) - 25 }, { scale: 1, opacity: 1, rotate: parseFloat(r), duration: .32, ease: 'power4.in' }, i * .32)
-        .to(carnet, { x: 3, y: 2, duration: .05, yoyo: true, repeat: 3, ease: 'none' }, i * .32 + .3);
-  });
+  document.querySelector('.passeport').classList.add('mode-' + PM);
+  if (PM === 'p1'){
+    const tamp = gsap.timeline({ scrollTrigger: { trigger: zone, start: 'top 85%' } });
+    tamps.forEach((t, i) => frappe(t, tamp, i * .4));
+  } else if (PM === 'p2'){
+    // le carnet reste en place, et chaque tampon tombe au rythme du scroll
+    gsap.set(tamps, { opacity: 0 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: carnet, start: () => 'top ' + Math.max(70, (innerHeight - carnet.offsetHeight) / 2) + 'px', end: () => '+=' + innerHeight * 1.6, pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
+    tamps.forEach((t, i) => frappe(t, tl, i * 1.1));
+    tl.fromTo('.passeport .ar', { filter: 'brightness(1)' }, { filter: 'brightness(1.8)', yoyo: true, repeat: 1, duration: .4 }, '>-.1').to({}, { duration: .5 });
+  } else {
+    // le voyage : un point suit la route Marrakech → Fès → Rabat → Gaillac, et tamponne chaque escale
+    zone.style.position = 'relative';
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'route'); svg.setAttribute('aria-hidden', 'true');
+    const chemin = document.createElementNS(NS, 'path'), fait = document.createElementNS(NS, 'path'), pt = document.createElementNS(NS, 'circle');
+    chemin.setAttribute('class', 'chemin'); fait.setAttribute('class', 'fait'); pt.setAttribute('r', '6'); pt.setAttribute('class', 'voyageur');
+    svg.append(chemin, fait, pt); zone.prepend(svg);
+    gsap.set(tamps, { opacity: 0, scale: 2.6 });
+    let len = 1, frac = [], etat = [], prog = 0;
+    const build = () => {
+      const zr = zone.getBoundingClientRect(), P = tamps.map(t => { const r = t.getBoundingClientRect(); return [r.left - zr.left + r.width / 2, r.top - zr.top + r.height / 2]; });
+      let d = 'M' + P[0].join(' ');
+      for (let k = 1; k < P.length; k++){ const [x0, y0] = P[k - 1], [x1, y1] = P[k], mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + (k % 2 ? -34 : 34); d += ' Q' + mx + ' ' + my + ' ' + x1 + ' ' + y1; }
+      chemin.setAttribute('d', d); fait.setAttribute('d', d); svg.setAttribute('viewBox', '0 0 ' + zr.width + ' ' + zr.height);
+      len = chemin.getTotalLength(); fait.style.strokeDasharray = len; frac = P.map((q, i) => { let best = 0, bd = 1e9; for (let u = 0; u <= 240; u++){ const a = chemin.getPointAtLength(len * u / 240), dd = (a.x - q[0]) ** 2 + (a.y - q[1]) ** 2; if (dd < bd){ bd = dd; best = u / 240; } } return i ? Math.min(best, i === P.length - 1 ? .94 : .9) : 0; });
+      maj(prog);
+    };
+    const maj = p => {
+      prog = p; const L = len * p, a = chemin.getPointAtLength(L);
+      fait.style.strokeDashoffset = len - L; pt.setAttribute('cx', a.x); pt.setAttribute('cy', a.y); pt.style.opacity = p > 0 && p < 1 ? 1 : 0;
+      tamps.forEach((t, i) => {
+        const on = p > frac[i] || (i === 0 && p > 0);
+        if (on && !etat[i]){ etat[i] = 1; frappe(t, gsap.timeline(), 0); }
+        else if (!on && etat[i] && p < frac[i] - .03){ etat[i] = 0; gsap.to(t, { opacity: 0, scale: 2.6, duration: .25, overwrite: true }); }
+      });
+    };
+    ScrollTrigger.create({ trigger: zone, start: 'top 80%', end: 'bottom 40%', scrub: .5, onUpdate: s => maj(s.progress), onRefreshInit: build });
+    build();
+  }
 
   /* ===== Infos ===== */
   gsap.from('.horaires tr', { opacity: 0, x: 20, stagger: .06, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: '.horaires', start: 'top 85%' } });
@@ -1083,7 +1143,7 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
 
   /* En-tête qui se cache en descendant */
   const top_ = document.getElementById('top'); let last = 0;
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const y = s.scroll(); if (y > innerHeight * 1.2 && y > last + 4) gsap.to(top_, { yPercent: -110, duration: .4, overwrite: true }); else if (y < last - 4) gsap.to(top_, { yPercent: 0, duration: .4, overwrite: true }); last = y; } });
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const y = s.scroll(); if (y > innerHeight * 1.2 && y > last + 4){ gsap.to(top_, { yPercent: -110, duration: .4, overwrite: true }); document.documentElement.classList.add('hdr-off'); } else if (y < last - 4){ gsap.to(top_, { yPercent: 0, duration: .4, overwrite: true }); document.documentElement.classList.remove('hdr-off'); } last = y; } });
 
   /* ===== Curseur ===== */
   const cur = document.getElementById('curseur');
@@ -1126,7 +1186,7 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
     if (LM === 'l1'){
       figs.forEach((f, i) => {
         gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 45%', scrub: .6 } });
-        gsap.fromTo(f.querySelector('img'), { scale: 1.35, yPercent: -6 }, { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+        gsap.fromTo(f.querySelector('img'), { scale: 1.32, yPercent: -6 }, { scale: 1.15, yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
       gsap.matchMedia().add('(min-width:761px)', () => { figs.forEach((f, i) => { if (i % 3 === 1) gsap.fromTo(f, { y: 90 }, { y: -90, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true } }); }); });
     } else if (LM === 'l2'){
