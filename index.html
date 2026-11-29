@@ -304,7 +304,7 @@ footer small{color:var(--doux);font-size:.78rem;letter-spacing:.08em}
 .intro-s{font:500 .72rem/1 var(--f-texte);letter-spacing:.34em;text-transform:uppercase;color:var(--doux)}
 .intro-skip{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));background:none;border:1px solid rgba(210,154,108,.4);color:var(--doux);font:500 .66rem/1 var(--f-texte);letter-spacing:.24em;text-transform:uppercase;padding:.7rem 1rem;cursor:pointer;min-height:40px}
 .intro.fini{display:none}
-html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none}
+html.intro-on,html.intro-on body{overscroll-behavior:none;touch-action:none;scroll-behavior:auto}
 
 /* ===== Poussière dorée ===== */
 .poussiere{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen}
@@ -904,7 +904,7 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
 (function(){
   /* Toujours arriver en haut, sur la vidéo (le navigateur ne doit pas reprendre l'ancienne position) */
   try { history.scrollRestoration = 'manual'; } catch(e) {}
-  const enHaut = () => { if (!location.hash || !document.querySelector(location.hash)) { scrollTo(0, 0); if (window.ScrollTrigger) ScrollTrigger.clearScrollMemory && ScrollTrigger.clearScrollMemory('manual'); } };
+  const enHaut = () => { if (!location.hash || !document.querySelector(location.hash)) { scrollTo({ top: 0, left: 0, behavior: 'instant' }); if (window.ScrollTrigger) ScrollTrigger.clearScrollMemory && ScrollTrigger.clearScrollMemory('manual'); } };
   enHaut(); addEventListener('pageshow', enHaut); addEventListener('load', () => { enHaut(); setTimeout(enHaut, 60); });
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const intro = document.getElementById('intro');
@@ -946,6 +946,9 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   if (vu){ finIntro(); heroTl.play(); }
   else {
     document.documentElement.classList.add('intro-on');
+    /* Safari peut remettre la page à l'ancienne position après coup : pendant l'intro on la ramène tout de suite en haut */
+    const garde = setInterval(() => { if (!document.documentElement.classList.contains('intro-on')) { clearInterval(garde); return; } if (scrollY !== 0) scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, 30);
+    addEventListener('scroll', () => { if (document.documentElement.classList.contains('intro-on') && scrollY !== 0) scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, { passive: true });
     /* bloque le défilement pendant l'intro sans toucher à overflow (sinon Safari casse la vidéo collante) */
     const bloque = e => { if (document.documentElement.classList.contains('intro-on')) e.preventDefault(); };
     addEventListener('wheel', bloque, { passive: false }); addEventListener('touchmove', bloque, { passive: false });
