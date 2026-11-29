@@ -267,6 +267,22 @@ table.horaires{width:100%;border-collapse:collapse;font-variant-numeric:tabular-
 footer{border-top:1px solid var(--trait);padding-block:3rem 7rem;text-align:center}
 footer .wrap{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
 footer .sig{font-family:var(--f-italique);font-style:italic;font-size:1.3rem;color:var(--creme)}
+.reseaux{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center}
+.reseaux a{display:inline-flex;align-items:center;gap:.5rem;color:var(--cuivre-clair);text-decoration:none;font:500 .74rem/1 var(--f-texte);letter-spacing:.2em;text-transform:uppercase;min-height:44px}
+.reseaux svg{width:20px;height:20px}
+.scene{background:var(--noir)}
+.clips{display:flex;gap:clamp(.7rem,3vw,2rem);justify-content:center;align-items:flex-start}
+.clip{margin:0;flex:0 1 300px;min-width:0}
+.clip .cadre{position:relative;aspect-ratio:9/16;background:var(--nuit);border:1px solid rgba(238,189,147,.35);overflow:hidden}
+.clip:nth-child(2){margin-top:2.4rem}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip figcaption{margin-top:.8rem;text-align:center;font:italic 400 1.1rem/1.3 var(--f-italique);color:var(--creme)}
+.clip .son{position:absolute;right:.6rem;bottom:.6rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--cuivre);background:rgba(11,11,11,.72);color:var(--creme);display:grid;place-items:center;cursor:pointer;padding:0}
+.clip .son svg{width:22px;height:22px}
+.clip .son .on{display:none}
+.clip .son[aria-pressed="true"] .on{display:inline}
+.clip .son[aria-pressed="true"] .off{display:none}
+.suivre{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
 footer small{color:var(--doux);font-size:.78rem;letter-spacing:.08em}
 @media (min-width:761px){footer{padding-bottom:3rem}}
 
@@ -432,6 +448,10 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M14 21v-8h2.6l.4-3H14V8.2c0-.9.3-1.5 1.600-1.500H17V4.100C16.700 4.100 15.800 4 14.800 4 12.600 4 11 5.300 11 7.800V10H8.500v3H11v8z"/></symbol>
+    <symbol id="i-snap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3.5c-2.8 0-4.3 2-4.3 4.4v2.1c-.6.2-1.5.2-2.2.3.6.9 1.4 1.1 2.1 1.4-.5 1.7-1.7 2.4-2.9 2.8.6.5 1.4.5 2.2.8.4.5.4 1.5 1.1 1.5 1 0 1.7-.5 3-.5s1.9.5 3 .5c.7 0 .7-1 1.1-1.5.8-.3 1.6-.3 2.2-.8-1.2-.4-2.4-1.1-2.9-2.8.7-.3 1.5-.5 2.1-1.4-.7-.1-1.6-.1-2.2-.3V7.9c0-2.4-1.5-4.4-4.3-4.4z"/></symbol>
+    <symbol id="i-son" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="on" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M16 9.5l4 5M20 9.5l-4 5"/></symbol>
     <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 7v5l3 2"/></symbol>
@@ -598,6 +618,34 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
   </div>
 </section>
 
+<!--VIDEOS-->
+<section class="sec scene" id="video" aria-labelledby="h-video">
+  <div class="wrap">
+    <div class="tete reveal">
+      <p class="eyebrow">En vrai, chez Medina</p>
+      <h2 id="h-video">Le thé, <span class="cuivre">servi de haut</span></h2>
+      <p>Le service du thé à la menthe et l'ambiance d'un service, filmés place du Griffoul.</p>
+    </div>
+    <div class="clips">
+      <figure class="clip">
+        <div class="cadre"><video muted loop playsinline preload="none" poster="video/service-the.jpg" width="464" height="832" aria-label="Le service du thé à la menthe, versé de haut"><source data-src="video/service-the.mp4" type="video/mp4"></video>
+          <button class="son" type="button" aria-pressed="false" aria-label="Activer le son"><svg><use href="#i-son"/></svg></button></div>
+        <figcaption>Le service du thé</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="cadre"><video muted loop playsinline preload="none" poster="video/reel-medina.jpg" width="540" height="960" aria-label="Ambiance d'un service chez Medina : plats, salle et thé"><source data-src="video/reel-medina.mp4" type="video/mp4"></video>
+          <button class="son" type="button" aria-pressed="false" aria-label="Activer le son"><svg><use href="#i-son"/></svg></button></div>
+        <figcaption>Un service chez Medina</figcaption>
+      </figure>
+    </div>
+    <div class="suivre">
+      <a class="btn ligne" href="https://www.instagram.com/medina_gaillac" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram</a>
+      <a class="btn ligne" href="https://snapchat.com/t/1KOJXTUj" target="_blank" rel="noopener"><svg><use href="#i-snap"/></svg>Snapchat</a>
+      <a class="btn ligne" href="https://www.facebook.com/profile.php?id=61594440698106" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a>
+    </div>
+  </div>
+</section>
+<!--/VIDEOS-->
 <section class="sec passeport" aria-labelledby="h-pass">
   <div class="wrap">
     <div class="carnet reveal">
@@ -665,6 +713,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
   <div class="wrap">
     <img src="img/logo-m.webp?v=7" alt="Medina" width="72" height="72" loading="lazy">
     <p class="sig">L'authenticité du Maroc, la générosité dans l'assiette.</p>
+    <p class="reseaux"><a href="https://www.instagram.com/medina_gaillac" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram</a><a href="https://snapchat.com/t/1KOJXTUj" target="_blank" rel="noopener"><svg><use href="#i-snap"/></svg>Snapchat</a><a href="https://www.facebook.com/profile.php?id=61594440698106" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></p>
     <small>Medina · Restaurant marocain · Place du Griffoul, 81600 Gaillac</small>
     <small>Photos de plats du site générées pour l'illustration, photos du lieu issues de la fiche Google. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</small>
   </div>
@@ -861,6 +910,24 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(el => { const r = el.getBoundingClientRect(); if (r.top > innerHeight){ el.classList.add('pre'); io.observe(el); } });
 }
+
+/* Vidéos : chargées et lancées seulement quand elles sont à l'écran, sans son par défaut */
+(function(){
+  const vids = [...document.querySelectorAll('.clip video')]; if (!vids.length) return;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const charge = v => { const s = v.querySelector('source[data-src]'); if (s){ s.src = s.dataset.src; s.removeAttribute('data-src'); v.load(); } };
+  if (calme || !('IntersectionObserver' in window)) vids.forEach(v => { v.controls = true; v.preload = 'metadata'; charge(v); });
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting){ charge(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: .45 });
+    vids.forEach(v => io.observe(v));
+  }
+  document.querySelectorAll('.clip .son').forEach(b => b.addEventListener('click', () => {
+    const v = b.parentElement.querySelector('video'), on = v.muted;   // muted -> on active le son
+    vids.forEach(o => { o.muted = true; o.parentElement.querySelector('.son').setAttribute('aria-pressed', 'false'); });
+    if (on){ v.muted = false; b.setAttribute('aria-pressed', 'true'); charge(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    b.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son');
+  }));
+})();
 
 /* Hero : vidéo image par image au scroll */
 (function(){
@@ -1082,6 +1149,8 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   gsap.fromTo('.brunch-photo img', { clipPath: 'inset(12% 12% 12% 12%)', scale: 1.2 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, ease: 'none', scrollTrigger: { trigger: '.brunch-photo', start: 'top 90%', end: 'top 35%', scrub: .6 } });
   gsap.from('.br', { opacity: 0, y: 90, rotate: (i) => [-3, 0, 3][i % 3], stagger: .14, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.brunchs', start: 'top 85%' } });
   gsap.from('.br li', { opacity: 0, x: -12, stagger: .03, duration: .5, ease: 'power2.out', scrollTrigger: { trigger: '.brunchs', start: 'top 75%' } });
+
+  gsap.from('.clip', { opacity: 0, y: 70, stagger: .15, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#video .clips', start: 'top 85%' } });
 
   /* ===== Passeport : 3 variantes (p1 coup de tampon, p2 pages au scroll épinglées, p3 voyage) ===== */
   const PM = ({ '#p1': 'p1', '#p2': 'p2', '#p3': 'p3' }[location.hash]) || window.PASS_MODE || 'p3';
