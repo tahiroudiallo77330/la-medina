@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<link rel="preload" as="image" href="img/hero-poster.webp?v=13" imagesrcset="img/hero-poster-m.webp?v=13 800w, img/hero-poster.webp?v=13 1400w" imagesizes="100vw" fetchpriority="high">
-<link rel="icon" href="img/favicon.png?v=13">
+<link rel="preload" as="image" href="img/hero-poster.webp?v=16" imagesrcset="img/hero-poster-m.webp?v=16 800w, img/hero-poster.webp?v=16 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="icon" href="img/favicon.png?v=16">
 <meta property="og:title" content="Medina · Restaurant marocain à Gaillac">
 <meta property="og:description" content="Couscous maison, tajines, grillades et brunch marocain, place du Griffoul à Gaillac.">
-<meta property="og:image" content="img/hero-poster.jpg?v=13">
+<meta property="og:image" content="img/hero-poster.jpg?v=16">
 <title>Medina Gaillac</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Medina, restaurant marocain à Gaillac, place du Griffoul. Couscous maison, tajines, grillades, pastilla et brunch marocain du vendredi au dimanche.">
@@ -164,7 +164,7 @@ section{position:relative}
 
 /* La carte */
 .carte{background:var(--noir)}
-.carte::before{content:"";position:absolute;inset:0;background:url('img/skyline.webp?v=13') no-repeat center bottom/min(1100px,140%) auto;opacity:.16;pointer-events:none}
+.carte::before{content:"";position:absolute;inset:0;background:url('img/skyline.webp?v=16') no-repeat center bottom/min(1100px,140%) auto;opacity:.16;pointer-events:none}
 .onglets{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);margin-bottom:2.4rem}
 .onglets .wrap{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
 .onglets .wrap::-webkit-scrollbar{display:none}
@@ -266,7 +266,35 @@ table.horaires{width:100%;border-collapse:collapse;font-variant-numeric:tabular-
 .horaires tr.auj td{color:var(--cuivre-clair);font-weight:500}
 .horaires tr.auj td:first-child::after{content:"Aujourd'hui";margin-left:.6rem;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--cuivre);padding:.2rem .4rem;vertical-align:middle}
 .a-confirmer{font-size:.8rem;color:var(--doux);font-style:italic}
-.plan{grid-column:1/-1;position:relative;min-height:300px;border:1px solid var(--trait);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;background:var(--vert)}
+.trajet{grid-column:1/-1;margin:0;border:1px solid var(--trait);background:#0e1512;overflow:hidden}
+.trajet svg{display:block;width:100%;height:auto}
+.trajet figcaption{padding:.9rem 1.1rem;font-size:.86rem;color:var(--doux);border-top:1px solid var(--trait)}
+.tr-riv{fill:none;stroke:#1f4a5a;stroke-width:34;stroke-linecap:round;opacity:.85}
+.tr-eau{font:italic 400 15px var(--f-italique);fill:#8fb4c0;letter-spacing:.1em}
+.tr-rue{fill:none;stroke:rgba(238,189,147,.2);stroke-width:7;stroke-linecap:round}
+.tr-ring{fill:none;stroke:rgba(238,189,147,.28);stroke-width:9}
+.tr-ville{font:500 15px var(--f-display);letter-spacing:.5em;fill:rgba(243,237,228,.35)}
+.tr-lieu path{fill:none;stroke:var(--cuivre-clair);stroke-width:1.5}
+.tr-lieu text{font:500 12px var(--f-texte);letter-spacing:.08em;fill:rgba(243,237,228,.7)}
+.tr-route-fond{fill:none;stroke:rgba(56,118,77,.25);stroke-width:9;stroke-linecap:round;stroke-dasharray:2 14}
+.tr-route{fill:none;stroke:#4fae6e;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(79,174,110,.6))}
+.tr-depart rect{fill:#1d3b2f;stroke:#4fae6e}
+.tr-depart text{font:600 12px var(--f-texte);letter-spacing:.14em;fill:var(--creme);text-anchor:middle}
+.tr-pin path{fill:var(--cuivre);stroke:#0b0b0b;stroke-width:1.5}
+.tr-pin text{font:600 14px var(--f-display);fill:#0b0b0b;text-anchor:middle}
+.tr-etiq rect{fill:rgba(11,11,11,.85);stroke:var(--cuivre)}
+.tr-etiq .a{font:600 13px var(--f-display);letter-spacing:.3em;fill:var(--cuivre-clair)}
+.tr-etiq .b{font:400 12px var(--f-texte);fill:var(--creme)}
+.tr-voiture rect{fill:var(--creme);stroke:#0b0b0b;stroke-width:1}
+.tr-voiture .vitre{fill:#2c4a5a}
+.tr-voiture circle{fill:#0b0b0b}
+.tr-etiq,.tr-halo{opacity:0;transition:opacity .6s}
+.trajet.fini .tr-etiq,.trajet.fini .tr-halo{opacity:1}
+.trajet.fini .tr-halo{animation:tr-pulse 2.2s ease-out infinite;transform-origin:430px 292px;transform-box:view-box}
+@keyframes tr-pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+@media (max-width:560px){.trajet svg{height:340px}}
+.plan iframe{display:block;width:100%;height:clamp(300px,52vw,420px);border:0;background:var(--nuit);filter:saturate(.85) contrast(.97)}
+.plan{grid-column:1/-1;position:relative;border:1px solid var(--trait);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;background:var(--vert)}
 .plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:luminosity}
 .plan .pin{position:relative;z-index:1;margin:2.6rem auto 1.6rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}
 .plan .pin .losange{width:64px;height:64px;background:rgba(11,11,11,.8)}
@@ -299,6 +327,18 @@ footer .sig{font-family:var(--f-italique);font-style:italic;font-size:1.3rem;col
 .clip .son[aria-pressed="true"] .on{display:inline}
 .clip .son[aria-pressed="true"] .off{display:none}
 .suivre{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
+.legal-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.4rem}
+.legal-liens a{color:var(--cuivre-clair);font-size:.8rem;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.legal{width:min(720px,92vw);max-height:86vh;padding:0;border:1px solid var(--trait);background:var(--noir);color:var(--creme);overflow:auto}
+.legal::backdrop{background:rgba(0,0,0,.78)}
+.legal-corps{padding:clamp(1.4rem,4vw,2.4rem);display:flex;flex-direction:column;gap:.9rem;text-align:left}
+.legal h2{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:.12em}
+.legal h3{font:500 .8rem/1.2 var(--f-texte);letter-spacing:.2em;text-transform:uppercase;color:var(--cuivre);margin-top:.6rem}
+.legal p,.legal li{color:var(--doux);line-height:1.6;font-size:.95rem}
+.legal ul{padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
+.legal .a-completer{color:var(--cuivre-clair);font-style:italic}
+.legal .note-legale{font-size:.85rem;margin-top:.6rem}
+.legal .legal-fermer{align-self:flex-start;margin-top:.8rem}
 footer small{color:var(--doux);font-size:.78rem;letter-spacing:.08em}
 @media (min-width:761px){footer{padding-bottom:3rem}}
 
@@ -512,12 +552,12 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
 <main>
 <section class="hero" id="accueil" aria-label="Bienvenue chez Medina">
   <div class="hero-sticky">
-    <img class="poster" src="img/hero-poster.webp?v=13" srcset="img/hero-poster-m.webp?v=13 800w, img/hero-poster.webp?v=13 1400w" sizes="100vw" fetchpriority="high" width="1400" height="792" alt="Tajine, couscous royal et thé à la menthe sur une table en zellige vert, dans un riad éclairé par des lanternes.">
+    <img class="poster" src="img/hero-poster.webp?v=16" srcset="img/hero-poster-m.webp?v=16 800w, img/hero-poster.webp?v=16 1400w" sizes="100vw" fetchpriority="high" width="1400" height="792" alt="Tajine, couscous royal et thé à la menthe sur une table en zellige vert, dans un riad éclairé par des lanternes.">
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="voile"></div>
     <div class="dim" id="heroDim"></div>
     <div class="hero-txt" id="heroTxt">
-      <img class="hero-logo" src="img/logo-m.webp?v=13" alt="" width="150" height="150">
+      <img class="hero-logo" src="img/logo-m.webp?v=16" alt="" width="150" height="150">
       <h1 class="cuivre">MEDINA</h1>
       <p class="sous">Restaurant marocain · Gaillac</p>
       <p class="accroche">L'authenticité du Maroc, la générosité dans l'assiette.</p>
@@ -566,7 +606,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
         <div><b class="cuivre" data-compte="4.7" data-suffixe="★">4,7★</b><span>sur Google</span></div>
       </div>
     </div>
-    <div class="gravure reveal"><img src="img/tajine-gravure.webp?v=13" alt="Gravure d'un tajine fumant, pain marocain et olives" loading="lazy" width="1000" height="797"></div>
+    <div class="gravure reveal"><img src="img/tajine-gravure.webp?v=16" alt="Gravure d'un tajine fumant, pain marocain et olives" loading="lazy" width="1000" height="797"></div>
   </div>
 </section>
 
@@ -608,7 +648,7 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
         <p>Msemen feuilleté, baghrir aux mille trous, harcha dorée, miel, amlou et jus d'orange pressé. Un moment gourmand aux saveurs du Maroc, à partager sans se presser.</p>
         <div><a class="btn plein" href="#infos" data-tel-link><svg><use href="#i-tel"/></svg>Réserver ma table</a></div>
       </div>
-      <div class="brunch-photo reveal"><img src="img/brunch.webp?v=13" alt="Table de brunch marocain : msemen, baghrir, œufs au plat, olives et jus d'orange" loading="lazy" width="730" height="738"></div>
+      <div class="brunch-photo reveal"><img src="img/brunch.webp?v=16" alt="Table de brunch marocain : msemen, baghrir, œufs au plat, olives et jus d'orange" loading="lazy" width="730" height="738"></div>
     </div>
     <div class="brunchs" id="brunchs"></div>
   </div>
@@ -623,15 +663,15 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
     </div>
   </div>
   <div class="lieu-scene" id="lieuScene">
-    <figure class="ph p1"><img src="img/lieu-salle-arche.webp?v=13" alt="La salle du Medina, arche en briques et lanternes" loading="lazy" width="900" height="1200"><figcaption>La salle</figcaption></figure>
-    <figure class="ph p2"><img src="img/lieu-the-patisseries.webp?v=13" alt="Thé à la menthe et pâtisseries marocaines sur un plateau en cuivre" loading="lazy" width="900" height="1200"><figcaption>Thé &amp; pâtisseries</figcaption></figure>
-    <figure class="ph p3"><img src="img/lieu-facade-nuit.webp?v=13" alt="La façade du Medina le soir, place du Griffoul" loading="lazy" width="900" height="1200"><figcaption>La façade</figcaption></figure>
-    <figure class="ph p4"><img src="img/lieu-tajine.webp?v=13" alt="Tajine de poulet aux olives servi au Medina" loading="lazy" width="900" height="1200"><figcaption>Le tajine</figcaption></figure>
-    <figure class="ph p5"><img src="img/lieu-salle-zellige.webp?v=13" alt="Coin salon avec panneaux en zellige et tapis" loading="lazy" width="900" height="1200"><figcaption>Le salon</figcaption></figure>
-    <figure class="ph p6"><img src="img/lieu-entrees.webp?v=13" alt="Harira, zaalouk et salade marocaine sur la table" loading="lazy" width="900" height="1200"><figcaption>Les entrées</figcaption></figure>
-    <figure class="ph p7"><img src="img/lieu-the.webp?v=13" alt="Théière en argent et verre de thé à la menthe" loading="lazy" width="904" height="1200"><figcaption>Le thé</figcaption></figure>
-    <figure class="ph p8"><img src="img/lieu-comptoir.webp?v=13" alt="Le comptoir et la cuisine ouverte" loading="lazy" width="1200" height="694"><figcaption>Le comptoir</figcaption></figure>
-    <figure class="ph p9"><img src="img/lieu-facade.webp?v=13" alt="L'entrée du restaurant Medina" loading="lazy" width="541" height="1200"><figcaption>L'entrée</figcaption></figure>
+    <figure class="ph p1"><img src="img/lieu-salle-arche.webp?v=16" alt="La salle du Medina, arche en briques et lanternes" loading="lazy" width="900" height="1200"><figcaption>La salle</figcaption></figure>
+    <figure class="ph p2"><img src="img/lieu-the-patisseries.webp?v=16" alt="Thé à la menthe et pâtisseries marocaines sur un plateau en cuivre" loading="lazy" width="900" height="1200"><figcaption>Thé &amp; pâtisseries</figcaption></figure>
+    <figure class="ph p3"><img src="img/lieu-facade-nuit.webp?v=16" alt="La façade du Medina le soir, place du Griffoul" loading="lazy" width="900" height="1200"><figcaption>La façade</figcaption></figure>
+    <figure class="ph p4"><img src="img/lieu-tajine.webp?v=16" alt="Tajine de poulet aux olives servi au Medina" loading="lazy" width="900" height="1200"><figcaption>Le tajine</figcaption></figure>
+    <figure class="ph p5"><img src="img/lieu-salle-zellige.webp?v=16" alt="Coin salon avec panneaux en zellige et tapis" loading="lazy" width="900" height="1200"><figcaption>Le salon</figcaption></figure>
+    <figure class="ph p6"><img src="img/lieu-entrees.webp?v=16" alt="Harira, zaalouk et salade marocaine sur la table" loading="lazy" width="900" height="1200"><figcaption>Les entrées</figcaption></figure>
+    <figure class="ph p7"><img src="img/lieu-the.webp?v=16" alt="Théière en argent et verre de thé à la menthe" loading="lazy" width="904" height="1200"><figcaption>Le thé</figcaption></figure>
+    <figure class="ph p8"><img src="img/lieu-comptoir.webp?v=16" alt="Le comptoir et la cuisine ouverte" loading="lazy" width="1200" height="694"><figcaption>Le comptoir</figcaption></figure>
+    <figure class="ph p9"><img src="img/lieu-facade.webp?v=16" alt="L'entrée du restaurant Medina" loading="lazy" width="541" height="1200"><figcaption>L'entrée</figcaption></figure>
   </div>
 </section>
 
@@ -728,11 +768,38 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
           <a class="btn ligne" data-maps href="" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a>
         </div>
       </div>
-      <a class="plan reveal" data-maps href="" target="_blank" rel="noopener" aria-label="Ouvrir l'itinéraire dans Google Maps">
-        <img src="img/skyline.webp?v=13" alt="" loading="lazy" width="1000" height="429">
-        <div class="pin"><span class="losange" aria-hidden="true"><i></i><i></i><i></i><i></i><b>M</b></span><span>Place du Griffoul</span></div>
-        <div class="bas"><p>Au centre historique de Gaillac, à deux pas de l'abbaye Saint-Michel.</p><span class="btn ligne">Ouvrir dans Google Maps</span></div>
-      </a>
+      <figure class="trajet reveal" aria-label="Plan animé : arriver chez Medina, place du Griffoul à Gaillac">
+        <svg viewBox="0 0 800 460" preserveAspectRatio="xMaxYMid slice" role="img" aria-labelledby="trajet-t"><title id="trajet-t">Itinéraire schématique vers Medina, place du Griffoul, Gaillac</title>
+          <defs>
+            <pattern id="tr-grille" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M34 0H0V34" fill="none" stroke="rgba(238,189,147,.07)" stroke-width="1"/></pattern>
+            <radialGradient id="tr-halo"><stop offset="0" stop-color="rgba(56,118,77,.55)"/><stop offset="1" stop-color="rgba(56,118,77,0)"/></radialGradient>
+          </defs>
+          <rect width="800" height="460" fill="#0e1512"/>
+          <rect width="800" height="460" fill="url(#tr-grille)"/>
+          <path class="tr-riv" d="M-20 300 C 80 330 150 420 260 430 S 430 400 520 450 S 700 470 820 430"/>
+          <text class="tr-eau" x="455" y="438" transform="rotate(8 455 438)">Le Tarn</text>
+          <path class="tr-rue" d="M 90 120 C 200 90 300 80 420 96 S 640 150 720 120"/>
+          <path class="tr-rue" d="M 250 60 C 300 160 330 250 360 340 S 380 420 400 470"/>
+          <path class="tr-rue" d="M 560 40 C 540 140 520 220 470 290 S 420 360 300 380"/>
+          <path class="tr-rue" d="M 600 250 C 650 300 700 330 790 360"/>
+          <ellipse class="tr-ring" cx="425" cy="250" rx="150" ry="100" transform="rotate(-8 425 250)"/>
+          <g class="tr-lieu" transform="translate(345 372)"><path d="M-10 6V-6L0-14 10-6V6Z"/><text x="16" y="5">Abbaye Saint-Michel</text></g>
+          <g class="tr-lieu" transform="translate(600 405)"><path d="M-8 6V-4H8V6ZM-8-4-5-9-2-4M2-4 5-9 8-4"/><text x="14" y="5">Parc de Foucaud</text></g>
+          <text class="tr-ville" x="335" y="222">GAILLAC</text>
+          <path class="tr-route-fond" d="M 790 30 C 730 70 690 80 640 110 S 560 150 540 185 C 520 220 505 245 480 262 S 450 282 432 290"/>
+          <path class="tr-route" d="M 790 30 C 730 70 690 80 640 110 S 560 150 540 185 C 520 220 505 245 480 262 S 450 282 432 290"/>
+          <g class="tr-depart" transform="translate(745 52)"><rect x="-30" y="-12" width="60" height="22" rx="3"/><text y="4">A68</text></g>
+          <circle class="tr-halo" cx="430" cy="292" r="46" fill="url(#tr-halo)"/>
+          <g class="tr-pin" transform="translate(430 292)"><path d="M0 0C-12-14-16-22-16-30a16 16 0 0 1 32 0C16-22 12-14 0 0Z"/><text y="-25">M</text></g>
+          <g class="tr-etiq" transform="translate(452 322)"><rect x="0" y="-15" width="168" height="40" rx="3"/><text class="a" x="12" y="1">MEDINA</text><text class="b" x="12" y="17">34 place du Griffoul</text></g>
+          <g class="tr-voiture"><g transform="translate(-13 -8)"><rect x="0" y="2" width="26" height="12" rx="4"/><path class="vitre" d="M6 3l3-5h8l3 5z"/><circle cx="6" cy="14" r="3"/><circle cx="20" cy="14" r="3"/></g></g>
+        </svg>
+        <figcaption>Plan schématique. Depuis l'A68, suivez le centre-ville : le restaurant est sur la place du Griffoul.</figcaption>
+      </figure>
+      <div class="plan reveal">
+        <iframe title="Plan : Medina, 34 place du Griffoul, Gaillac" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="600" height="380" src="https://www.openstreetmap.org/export/embed.html?bbox=1.8895%2C43.8945%2C1.9035%2C43.9022&amp;layer=mapnik&amp;marker=43.898366%2C1.896541"></iframe>
+        <div class="bas"><p>34 place du Griffoul, au centre historique de Gaillac, à deux pas de l'abbaye Saint-Michel.</p><a class="btn ligne" data-maps href="" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Ouvrir dans Google Maps</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -759,13 +826,64 @@ html.hdr-off .onglets{top:env(safe-area-inset-top,0px)}
 
 <footer>
   <div class="wrap">
-    <img src="img/logo-m.webp?v=13" alt="Medina" width="72" height="72" loading="lazy">
+    <img src="img/logo-m.webp?v=16" alt="Medina" width="72" height="72" loading="lazy">
     <p class="sig">L'authenticité du Maroc, la générosité dans l'assiette.</p>
     <p class="reseaux"><a href="https://www.instagram.com/medina_gaillac" target="_blank" rel="noopener"><svg class="r-ig"><use href="#i-insta"/></svg>Instagram</a><a href="https://snapchat.com/t/1KOJXTUj" target="_blank" rel="noopener"><svg class="r-sc"><use href="#i-snap"/></svg>Snapchat</a><a href="https://www.facebook.com/profile.php?id=61594440698106" target="_blank" rel="noopener"><svg class="r-fb"><use href="#i-fb"/></svg>Facebook</a><a href="https://www.tiktok.com/@medina_gaillac" target="_blank" rel="noopener"><svg class="r-tt"><use href="#i-tt"/></svg>TikTok</a></p>
+    <small>© 2026 Medina, Gaillac</small>
+    <nav class="legal-liens" aria-label="Informations légales"><a href="#mentions" data-legal="mentions">Mentions légales</a><a href="#confidentialite" data-legal="confidentialite">Politique de confidentialité</a><a href="#cookies" data-legal="cookies">Cookies</a></nav>
     <small>Medina · Restaurant marocain · Place du Griffoul, 81600 Gaillac</small>
     <small>Photos de plats du site générées pour l'illustration, photos du lieu issues de la fiche Google. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</small>
   </div>
 </footer>
+
+<dialog class="legal" id="mentions" aria-labelledby="t-mentions"><div class="legal-corps">
+  <h2 id="t-mentions">Mentions légales</h2>
+  <h3>Éditeur du site</h3>
+  <p>Medina, restaurant marocain<br>34 place du Griffoul, 81600 Gaillac<br>Téléphone : 09 62 41 84 47</p>
+  <ul>
+    <li>Raison sociale et forme juridique : <span class="a-completer">[à compléter]</span></li>
+    <li>Capital social : <span class="a-completer">[à compléter]</span></li>
+    <li>N° SIRET / RCS : <span class="a-completer">[à compléter]</span></li>
+    <li>N° de TVA intracommunautaire : <span class="a-completer">[à compléter]</span></li>
+    <li>E-mail de contact : <span class="a-completer">[à compléter]</span></li>
+    <li>Directeur de la publication : <span class="a-completer">[à compléter]</span></li>
+  </ul>
+  <h3>Hébergement</h3>
+  <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+  <h3>Conception du site</h3>
+  <p><span class="a-completer">[à compléter]</span></p>
+  <h3>Propriété intellectuelle</h3>
+  <p>Le nom, le logo et la charte graphique Medina appartiennent à leur propriétaire. Les photographies du lieu proviennent de la fiche Google du restaurant. Les photographies de plats présentées sur le site sont des images générées par intelligence artificielle, à titre d'illustration. Toute reproduction sans autorisation est interdite.</p>
+  <h3>Médiateur de la consommation</h3>
+  <p>Médiateur : <span class="a-completer">[à compléter]</span></p>
+  <p class="note-legale">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <button type="button" class="btn ligne legal-fermer">Fermer</button>
+</div></dialog>
+<dialog class="legal" id="confidentialite" aria-labelledby="t-conf"><div class="legal-corps">
+  <h2 id="t-conf">Politique de confidentialité</h2>
+  <p>Responsable du traitement : Medina, 34 place du Griffoul, 81600 Gaillac. Contact : <span class="a-completer">[à compléter]</span>.</p>
+  <h3>Données collectées</h3>
+  <p>Ce site est une vitrine : il ne comporte ni formulaire, ni compte client, ni outil de mesure d'audience. Nous ne collectons donc aucune donnée personnelle directement.</p>
+  <h3>Services tiers</h3>
+  <ul>
+    <li>Hébergement : Vercel (journaux techniques de connexion, dont l'adresse IP, pour la sécurité et le bon fonctionnement).</li>
+    <li>Polices de caractères : Google Fonts (l'adresse IP du visiteur peut être transmise à Google).</li>
+    <li>Plan : OpenStreetMap (l'adresse IP du visiteur peut être transmise lors de l'affichage de la carte).</li>
+    <li>Liens vers Instagram, Snapchat, Facebook et TikTok : leurs politiques s'appliquent dès que vous quittez ce site.</li>
+  </ul>
+  <h3>Vos droits</h3>
+  <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation. Pour l'exercer : <span class="a-completer">[à compléter]</span>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+  <button type="button" class="btn ligne legal-fermer">Fermer</button>
+</div></dialog>
+<dialog class="legal" id="cookies" aria-labelledby="t-cook"><div class="legal-corps">
+  <h2 id="t-cook">Cookies</h2>
+  <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience.</p>
+  <p>Il utilise uniquement le stockage local de votre navigateur pour votre confort : se souvenir de l'onglet de la carte consulté et ne pas rejouer l'animation d'ouverture à chaque page. Ces données restent sur votre appareil et ne sont jamais transmises.</p>
+  <p>Les services tiers listés dans la politique de confidentialité (polices, plan) peuvent, selon votre navigateur, utiliser leurs propres traceurs techniques. Vous pouvez les bloquer dans les réglages de votre navigateur.</p>
+  <p>Si un outil de mesure d'audience est ajouté plus tard, un bandeau de consentement sera mis en place. <span class="a-completer">[à compléter]</span></p>
+  <button type="button" class="btn ligne legal-fermer">Fermer</button>
+</div></dialog>
+
 
 <nav class="barre" aria-label="Actions rapides">
   <a href="#infos" data-tel-link><svg><use href="#i-tel"/></svg>Appeler</a>
@@ -877,7 +995,7 @@ const BRUNCHS = [
   ['brunch-medina','Brunch Médina','16,90','L’authentique et généreux',['2 œufs au plat au khli (viande séchée)','Msemen & harcha','Harira & petite salade marocaine','Beurre, miel & Vache qui rit','Jus d’orange pressé + boisson chaude']]
 ];
 
-const IMG = window.IMG || (p => p + '?v=13');
+const IMG = window.IMG || (p => p + '?v=16');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prix = p => /\d/.test(p) && !/€/.test(p) ? p.split(' · ').map(x => x + ' €').join(' · ') : p;
 
@@ -916,7 +1034,7 @@ function panneau(c){
       <h3 style="margin-top:.6rem">Suggestion du moment</h3>
       <p class="note">Selon l’inspiration du chef et les produits de saison. Prix indiqué sur l’ardoise.</p>
     </div>
-    <div class="deco"><img src="${IMG('img/couscous-gravure.webp?v=13')}" alt="" loading="lazy" width="1000" height="631"></div>`;
+    <div class="deco"><img src="${IMG('img/couscous-gravure.webp?v=16')}" alt="" loading="lazy" width="1000" height="631"></div>`;
   return c.blocs.map(b => `<div class="bloc"><h3>${esc(b.t)}</h3>${b.note?`<p class="note">${esc(b.note)}</p>`:''}${b.items.map(i => ligne(i, b.t)).join('')}</div>`).join('')
     + (c.deco ? `<div class="deco"><img src="${IMG('img/'+c.deco+'.webp')}" alt="" loading="lazy" width="1000" height="${c.deco==='couscous-gravure'?631:429}"></div>` : '');
 }
@@ -992,6 +1110,36 @@ if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-re
     b.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son');
   }));
 })();
+
+/* Plan animé : la voiture roule jusqu'au restaurant, l'itinéraire se trace en vert */
+(function(){
+  const fig = document.querySelector('.trajet'); if (!fig) return;
+  const route = fig.querySelector('.tr-route'), car = fig.querySelector('.tr-voiture'), L = route.getTotalLength();
+  route.style.strokeDasharray = L; 
+  const pose = t => {
+    const d = L * t, p = route.getPointAtLength(d), q = route.getPointAtLength(Math.min(L, d + 1)), r = route.getPointAtLength(Math.max(0, d - 1));
+    const a = Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI;
+    route.style.strokeDashoffset = L * (1 - t);
+    car.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a})`);
+    car.style.opacity = t >= 1 ? 0 : 1;
+    fig.classList.toggle('fini', t >= 1);
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { pose(1); return; }
+  pose(0);
+  let parti = false;
+  const lance = () => {
+    if (parti) return; parti = true;
+    const D = 3800, t0 = performance.now(), ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const pas = now => { const t = Math.min(1, (now - t0) / D); pose(ease(t)); if (t < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  };
+  new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { lance(); io.disconnect(); } }), { threshold: .45 }).observe(fig);
+  fig.addEventListener('click', () => { parti = false; pose(0); setTimeout(lance, 250); });
+})();
+
+/* Mentions légales : fenêtres modales */
+document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const d = document.getElementById(a.dataset.legal); if (d && d.showModal) d.showModal(); }));
+document.querySelectorAll('dialog.legal').forEach(d => { d.addEventListener('click', e => { if (e.target === d || e.target.closest('.legal-fermer')) d.close(); }); });
 
 /* Hero : vidéo image par image au scroll */
 (function(){
